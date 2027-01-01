@@ -46,6 +46,14 @@ curl -fsSL https://zhu.jeetizee.dev/install.sh | ZHU_INSTALL_DIR="$HOME/bin" sh
 $env:ZHU_INSTALL_DIR = 'D:\Tools'; irm https://zhu.jeetizee.dev/install.ps1 | iex
 ```
 
+## Versions
+
+Tags use the date and Git commit reported by `zhu --version`, prefixed with `v`.
+The first release keeps its original tag `v2027.01.01`. When upgrading from it,
+finish your sessions and stop the old host with `zhu host stop` before installing.
+Follow the startup instructions to move settings to `~/.config/zhu` and data to
+`~/.zhu`. Move project settings to `.agents/zhu/` and skills to `.agents/skills/`.
+
 ## Install by hand
 
 Download the archive for your system and `SHA256SUMS` from a [release](https://github.com/tizee/zhu-release/releases), then check the archive:
@@ -59,7 +67,7 @@ sha256sum --ignore-missing -c SHA256SUMS         # Linux
 Get-FileHash zhu-windows-x86_64.zip              # compare with SHA256SUMS
 ```
 
-Extract `zhu` (or `zhu.exe`) into a directory on your `PATH`. These previews have no Apple or Microsoft publisher signature, so a download in a browser can trigger a system warning.
+Extract `zhu` (or `zhu.exe`) into a directory on your `PATH`. These binaries have no Apple or Microsoft publisher signature, so a download in a browser can trigger a system warning.
 
 ## This repository
 

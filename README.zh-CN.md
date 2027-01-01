@@ -46,6 +46,13 @@ curl -fsSL https://zhu.jeetizee.dev/install.sh | ZHU_INSTALL_DIR="$HOME/bin" sh
 $env:ZHU_INSTALL_DIR = 'D:\Tools'; irm https://zhu.jeetizee.dev/install.ps1 | iex
 ```
 
+## 版本
+
+发布标签是 `v` 加上 `zhu --version` 显示的日期和 Git 提交号。
+首版保留原标签 `v2027.01.01`。从首版升级时，先结束会话，执行 `zhu host stop`，再安装。
+按启动提示将配置迁到 `~/.config/zhu`，数据迁到 `~/.zhu`。
+项目配置放在 `.agents/zhu/`，技能放在 `.agents/skills/`。
+
 ## 手动安装
 
 从[版本发布](https://github.com/tizee/zhu-release/releases)下载对应系统的压缩包和 `SHA256SUMS`，然后核对：
@@ -59,7 +66,7 @@ sha256sum --ignore-missing -c SHA256SUMS         # Linux
 Get-FileHash zhu-windows-x86_64.zip              # 与 SHA256SUMS 对照
 ```
 
-把 `zhu`（或 `zhu.exe`）解压到 `PATH` 中的目录。预览版没有 Apple 或 Microsoft 的发布者签名，用浏览器下载时系统可能会警告。
+把 `zhu`（或 `zhu.exe`）解压到 `PATH` 中的目录。二进制文件没有 Apple 或 Microsoft 的发布者签名，用浏览器下载时系统可能会警告。
 
 ## 关于本仓库
 
