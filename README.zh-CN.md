@@ -18,6 +18,12 @@ Windows（x64），在 PowerShell 中：
 irm https://zhu.jeetizee.dev/install.ps1 | iex
 ```
 
+也可以把这句话发给你的编程 agent。它会阅读 [install.md](install.md)，并选一个已在 `PATH` 中的目录：
+
+```text
+按 https://zhu.jeetizee.dev/install.md 帮我安装 Zhu
+```
+
 再运行一次同样的命令即可更新。接下来请看[快速开始](https://zhu.jeetizee.dev/zh/docs/)。
 
 安装指定版本，也可用来回滚：
@@ -28,6 +34,16 @@ curl -fsSL https://zhu.jeetizee.dev/install.sh | sh -s -- --version v2027.01.01
 
 ```powershell
 & ([scriptblock]::Create((irm https://zhu.jeetizee.dev/install.ps1))) -Version v2027.01.01
+```
+
+安装到其他目录。以后更新时也要用同一个目录：
+
+```sh
+curl -fsSL https://zhu.jeetizee.dev/install.sh | ZHU_INSTALL_DIR="$HOME/bin" sh
+```
+
+```powershell
+$env:ZHU_INSTALL_DIR = 'D:\Tools'; irm https://zhu.jeetizee.dev/install.ps1 | iex
 ```
 
 ## 手动安装
@@ -52,6 +68,7 @@ Get-FileHash zhu-windows-x86_64.zip              # 与 SHA256SUMS 对照
 | 文件 | 用途 |
 |---|---|
 | `install.sh`、`install.ps1` | 官网提供的安装脚本 |
+| `install.md` | 给编程 agent 的安装说明（英文） |
 | `releases.txt` | 各版本及压缩包的 SHA-256，依次为 macOS、Linux、Windows。安装脚本以官网上的副本为准 |
 | `LICENSE` | 程序的使用条款（英文） |
 

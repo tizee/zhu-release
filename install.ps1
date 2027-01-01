@@ -2,9 +2,11 @@
 #
 #   irm https://zhu.jeetizee.dev/install.ps1 | iex
 #   & ([scriptblock]::Create((irm https://zhu.jeetizee.dev/install.ps1))) -Version v2027.01.01
+#   $env:ZHU_INSTALL_DIR = 'D:\Tools'; irm https://zhu.jeetizee.dev/install.ps1 | iex
 #
-# The checksum comes from this site and the archive from GitHub Releases, so a
-# changed archive on GitHub alone is rejected. The two variables are for tests.
+# The default directory is %LOCALAPPDATA%\Programs\Zhu. The checksum comes from
+# this site and the archive from GitHub Releases, so a changed archive on GitHub
+# alone is rejected. ZHU_SITE_URL and ZHU_DOWNLOAD_URL are for tests.
 [CmdletBinding()]
 param([string]$Version, [switch]$Check)
 # A child scope: `iex` runs in the caller's scope, so settings must not leak.
@@ -15,7 +17,9 @@ param([string]$Version, [switch]$Check)
     if ($env:OS -ne 'Windows_NT' -or $architecture -ne 'AMD64') { throw 'zhu install: requires x64 Windows.' }
     $site = if ($env:ZHU_SITE_URL) { $env:ZHU_SITE_URL } else { 'https://zhu.jeetizee.dev' }
     $downloads = if ($env:ZHU_DOWNLOAD_URL) { $env:ZHU_DOWNLOAD_URL } else { 'https://github.com/tizee/zhu-release/releases/download' }
-    $bin = Join-Path $env:LOCALAPPDATA 'Programs\Zhu'
+    $bin = if ($env:ZHU_INSTALL_DIR) { $env:ZHU_INSTALL_DIR } else { Join-Path $env:LOCALAPPDATA 'Programs\Zhu' }
+    if (![IO.Path]::IsPathRooted($bin)) { throw "zhu install: ZHU_INSTALL_DIR must be an absolute path: $bin" }
+    $bin = [IO.Path]::GetFullPath($bin).TrimEnd('\')
     $target = Join-Path $bin 'zhu.exe'
     $work = Join-Path ([IO.Path]::GetTempPath()) ([guid]::NewGuid().ToString())
     $null = [IO.Directory]::CreateDirectory($work)
@@ -50,7 +54,11 @@ param([string]$Version, [switch]$Check)
             [IO.File]::Delete("$candidate.old")
         } else { [IO.File]::Move($candidate, $target) }
         Write-Output "Installed $target"
-        if (($env:Path -split ';') -notcontains $bin) { Write-Output "Add $bin to your user PATH, then open a new terminal." }
+        $found = Get-Command zhu -CommandType Application -ErrorAction SilentlyContinue | Select-Object -First 1
+        if ($found -and $found.Source -ne $target) { Write-Output "Warning: your PATH finds another zhu first: $($found.Source)" }
+        if (($env:Path -split ';' | ForEach-Object { $_.TrimEnd('\') }) -notcontains $bin) {
+            Write-Output "Add $bin to your user PATH, then open a new terminal."
+        }
     } finally {
         if ($candidate -and [IO.File]::Exists($candidate)) { [IO.File]::Delete($candidate) }
         [IO.Directory]::Delete($work, $true)

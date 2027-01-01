@@ -18,6 +18,12 @@ Windows (x64), in PowerShell:
 irm https://zhu.jeetizee.dev/install.ps1 | iex
 ```
 
+Or give your coding agent this prompt. It reads [install.md](install.md) and picks a directory on your `PATH`:
+
+```text
+Install Zhu from https://zhu.jeetizee.dev/install.md
+```
+
 Run the same command to update. Then follow the [quick start](https://zhu.jeetizee.dev/docs/).
 
 A specific version, also to roll back:
@@ -28,6 +34,16 @@ curl -fsSL https://zhu.jeetizee.dev/install.sh | sh -s -- --version v2027.01.01
 
 ```powershell
 & ([scriptblock]::Create((irm https://zhu.jeetizee.dev/install.ps1))) -Version v2027.01.01
+```
+
+Another directory. Use the same one for each update:
+
+```sh
+curl -fsSL https://zhu.jeetizee.dev/install.sh | ZHU_INSTALL_DIR="$HOME/bin" sh
+```
+
+```powershell
+$env:ZHU_INSTALL_DIR = 'D:\Tools'; irm https://zhu.jeetizee.dev/install.ps1 | iex
 ```
 
 ## Install by hand
@@ -52,6 +68,7 @@ It holds the installers, the version list and the releases. The source code of Z
 | File | Use |
 |---|---|
 | `install.sh`, `install.ps1` | The installers that the website serves |
+| `install.md` | Install instructions for coding agents |
 | `releases.txt` | Versions with the SHA-256 of each archive: macOS, Linux, Windows. The installers check against the copy on the website |
 | `LICENSE` | Terms for the compiled programs |
 

@@ -4,9 +4,11 @@
 #   curl -fsSL https://zhu.jeetizee.dev/install.sh | sh
 #   ... | sh -s -- --version v2027.01.01    a specific version
 #   ... | sh -s -- --check                  show the latest version only
+#   ... | ZHU_INSTALL_DIR=/some/dir sh      another directory (default ~/.local/bin)
 #
 # The checksum comes from this site and the archive from GitHub Releases, so a
-# changed archive on GitHub alone is rejected. The two variables are for tests.
+# changed archive on GitHub alone is rejected. ZHU_SITE_URL and ZHU_DOWNLOAD_URL
+# are for tests.
 set -eu
 umask 022
 site=${ZHU_SITE_URL:-https://zhu.jeetizee.dev}
@@ -29,6 +31,11 @@ main() {
             archive=zhu-linux-x86_64-gnu.tar.gz; column=3 ;;
         MINGW* | MSYS* | CYGWIN*) fail "On Windows, run in PowerShell: irm $site/install.ps1 | iex" ;;
         *) fail 'Unsupported system. Requires macOS on Apple Silicon, or Linux x86_64.' ;;
+    esac
+    bin=${ZHU_INSTALL_DIR:-${HOME:?}/.local/bin}
+    case "$bin" in
+        /*) bin=${bin%/} ;;
+        *) fail "ZHU_INSTALL_DIR must be an absolute path: $bin" ;;
     esac
     check=no
     pin=''
@@ -59,11 +66,11 @@ main() {
     fetch "$downloads/$version/$archive" "$work/$archive"
     [ "$(sha256 "$work/$archive")" = "$want" ] || fail "Checksum mismatch for $archive. Nothing was installed."
 
-    bin=${HOME:?}/.local/bin
     target=$bin/zhu
     [ ! -L "$target" ] || fail "$target is a link. Remove it first."
-    mkdir -p "$bin"
-    candidate=$(mktemp "$bin/.zhu.XXXXXXXX")
+    if ! { mkdir -p "$bin" && candidate=$(mktemp "$bin/.zhu.XXXXXXXX"); }; then
+        fail "Cannot write to $bin. Set ZHU_INSTALL_DIR to a directory that you own."
+    fi
     tar -xOzf "$work/$archive" zhu > "$candidate"
     chmod 755 "$candidate"
     "$candidate" --version || fail 'The new version does not start. Nothing was installed.'
@@ -71,6 +78,10 @@ main() {
     mv -f "$candidate" "$target"
     candidate=''
     printf 'Installed %s\n' "$target"
+    found=$(command -v zhu || :)
+    if [ -n "$found" ] && [ "$found" != "$target" ]; then
+        printf '\nWarning: your PATH finds another zhu first: %s\n' "$found"
+    fi
     case ":$PATH:" in
         *":$bin:"*) ;;
         *)
