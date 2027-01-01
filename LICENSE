@@ -1,0 +1,42 @@
+Zhu Binary License
+
+Copyright (c) 2026-2027 tizee. All rights reserved.
+
+These terms apply to the compiled Zhu programs that tizee publishes at
+https://zhu.jeetizee.dev and https://github.com/tizee/zhu-release
+("the Software"). If you do not accept them, do not use the Software.
+
+1. Use. You may download, install, run and back up the Software free of
+   charge, on any number of machines, for personal and commercial work.
+
+2. Your work. These terms give tizee no rights in your code, your prompts or
+   the output that you create with the Software.
+
+3. Limits. You may not modify, redistribute, sell, rent or sublicense the
+   Software. Link to the official download instead. Automated installation
+   from the official download for your own use, for example in CI, is allowed.
+
+4. Source code. These terms give no right to the source code of Zhu.
+
+5. Third-party components. The Software contains components under their own
+   licenses, which are listed in THIRD_PARTY_NOTICES.txt in each download.
+   Those licenses apply to those components, and nothing here limits the
+   rights that they give you.
+
+6. Model providers and commands. The Software sends requests to services that
+   you configure and can run commands and change files on your machine. You
+   are responsible for the services you connect, the permissions you give and
+   the results.
+
+7. No support or warranty. The Software is a preview. It is provided "as is",
+   without warranty of any kind, express or implied, including fitness for a
+   particular purpose and non-infringement. No support or updates are
+   promised.
+
+8. Liability. To the extent the law allows, tizee is not liable for any
+   damage that arises from the Software or its use.
+
+9. End. Your rights end if you break these terms. Then delete all copies.
+
+A later version of the Software can come with different terms. The terms in
+your download apply to that download.
